@@ -1,0 +1,34 @@
+name: Daily Heartbeat
+
+on:
+  schedule:
+    - cron: '30 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Create 15 heartbeat commits
+        env:
+          GIT_USER_NAME: Raquim Ramzan
+          GIT_USER_EMAIL: shayanofficer7@gmail.com
+        run: |
+          git config user.name "$GIT_USER_NAME"
+          git config user.email "$GIT_USER_EMAIL"
+
+          for i in $(seq 1 15); do
+            printf 'Last updated: %s (run %s)\n' "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" "$i" > heartbeat.txt
+            git add heartbeat.txt
+            git commit -m "chore: daily heartbeat ($i)"
+          done
+
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
