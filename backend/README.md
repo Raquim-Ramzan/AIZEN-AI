@@ -145,11 +145,10 @@ $env:PYTHONPATH = "${PWD}"; python app/main.py
 ```python
 import requests
 
-response = requests.post("http://localhost:8001/api/chat", json={
-    "message": "What is Python?",
-    "temperature": 0.7,
-    "use_ollama": False
-})
+response = requests.post(
+    "http://localhost:8001/api/chat",
+    json={"message": "What is Python?", "temperature": 0.7, "use_ollama": False},
+)
 
 print(response.json())
 ```
@@ -184,14 +183,13 @@ ws.onmessage = (event) => {
 ```python
 import requests
 
-response = requests.post("http://localhost:8001/api/tools/execute", json={
-    "tool_name": "web_search",
-    "parameters": {
-        "query": "latest AI news",
-        "source": "duckduckgo",
-        "max_results": 5
-    }
-})
+response = requests.post(
+    "http://localhost:8001/api/tools/execute",
+    json={
+        "tool_name": "web_search",
+        "parameters": {"query": "latest AI news", "source": "duckduckgo", "max_results": 5},
+    },
+)
 
 print(response.json())
 ```
@@ -200,13 +198,13 @@ print(response.json())
 ```python
 import requests
 
-response = requests.post("http://localhost:8001/api/memory/fact", json={
-    "content": "User prefers Python over JavaScript for backend development",
-    "metadata": {
-        "category": "preference",
-        "confidence": 0.95
-    }
-})
+response = requests.post(
+    "http://localhost:8001/api/memory/fact",
+    json={
+        "content": "User prefers Python over JavaScript for backend development",
+        "metadata": {"category": "preference", "confidence": 0.95},
+    },
+)
 
 print(response.json())
 ```
@@ -249,6 +247,7 @@ Create custom tools by extending `BaseTool`:
 ```python
 from app.tools.base import BaseTool
 
+
 class MyTool(BaseTool):
     def __init__(self):
         super().__init__()
@@ -256,15 +255,10 @@ class MyTool(BaseTool):
         self.description = "My custom tool"
         self.parameters = {
             "type": "object",
-            "properties": {
-                "param": {
-                    "type": "string",
-                    "description": "Parameter description"
-                }
-            },
-            "required": ["param"]
+            "properties": {"param": {"type": "string", "description": "Parameter description"}},
+            "required": ["param"],
         }
-    
+
     async def execute(self, param: str):
         # Tool logic here
         return {"result": f"Executed with {param}"}
